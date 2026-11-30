@@ -384,7 +384,6 @@ dialog.montos-pop{max-width:720px}
   .tabla table{min-width:0;font-size:14px}
   .tabla th,.tabla td{padding:9px 8px;overflow-wrap:break-word;hyphens:auto}
   .tabla td a,.tabla td span{white-space:normal!important}
-  .tabla td a{white-space:normal}
   .tabla.sin-col3 th:nth-child(3),.tabla.sin-col3 td:nth-child(3){display:none}
   .tabla tbody th{width:auto}
 }
@@ -399,3 +398,11 @@ details.mas[open] .mas-ver{font-size:0;padding:6px 12px}
 details.mas[open] .mas-ver::after{content:"Ver menos −";font-size:13px}
 details.mas[open]{padding-bottom:8px}
 details.mas>summary:hover h2{color:var(--azul)}
+/* Foto con franja de texto (caución: todo online) */
+.online-fig{margin:32px 0 0;border-radius:14px;overflow:hidden;background:var(--azul);box-shadow:0 18px 40px -26px rgba(13,14,30,.55)}
+.online-fig img{width:100%;height:auto;display:block}
+.online-fig figcaption{color:#fff;padding:14px 18px 16px;font-size:16px;line-height:1.45}
+.online-ico{display:flex;justify-content:space-around;gap:10px;padding:14px 12px!important;font-size:14.5px!important;font-weight:600;text-align:center}
+.online-ico span{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.online-ico svg{width:30px;height:30px;color:#C9D3F0}
+.fg-firma img[src*="isotipo"]{object-fit:contain;border:0;border-radius:0}
