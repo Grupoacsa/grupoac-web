@@ -54,3 +54,10 @@
 /productos                 /#seguros                                  301
 /fronttienda/*             /                                          301
 /carrito/*                 /                                          301
+
+# 404 de la web vieja que Google seguía visitando (Search Console, 30/11/2026)
+/seguro-de-salud               /#seguros                          301
+/protege-tu-casa-seguro-de-hogar /guias/seguro-de-hogar/          301
+/seguro-sepelio                /#seguros                          301
+/seguro-de-retiro              /seguros-de-retiro/                301
+/seguros-motos                 /guias/seguro-de-moto/             301
