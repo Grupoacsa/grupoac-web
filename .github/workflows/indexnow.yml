@@ -1,0 +1,23 @@
+# Avisa a Bing (IndexNow) de las páginas que cambian en cada publicación.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Esperar a que Cloudflare publique
+        run: sleep 120
+      - name: Enviar páginas cambiadas
+        run: |
+          KEY=8e7dfd2c0a26da4de95a5e8dd8439780
+          URLS=$(git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v '^404.html' | sed -e 's#index\.html$##' -e 's#^#https://grupoac.com.ar/#' | jq -R . | jq -s -c .)
+          if [ "$URLS" = "[]" ]; then echo "Sin páginas cambiadas"; exit 0; fi
+          echo "$URLS"
+          curl -s -o /dev/null -w "%{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"grupoac.com.ar\",\"key\":\"$KEY\",\"keyLocation\":\"https://grupoac.com.ar/$KEY.txt\",\"urlList\":$URLS}"
