@@ -97,3 +97,5 @@
 .n-tabla tbody td.nuevo{font-family:var(--f-titulo);font-weight:800;font-size:18px;color:var(--azul);width:110px}
 .n-tabla tbody tr:hover{background:var(--hueso-2)}
 @media (max-width:520px){.n-tabla th,.n-tabla td{padding:12px 10px;font-size:14px}.n-tabla tbody td.nuevo{font-size:16px}}
+
+.n-card .foto{width:100%;height:auto;border-radius:12px;display:block}
