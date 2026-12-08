@@ -130,6 +130,11 @@
       r: 'Aprueba los lineamientos de un seguro colectivo de retiro contratado por el empleador, con un rendimiento mínimo garantizado atado a un índice elaborado y publicado por el Banco Central, más una participación en el rendimiento de las inversiones. Si el asegurado se jubila, fallece o queda inválido, el 100 % pasa a su cuenta sin quitas por rescate. Publicada en el Boletín Oficial el 1/12/2026 y vigente desde ese día.',
       u: 'https://kronos.ssn.gob.ar/Home/DescargarArchivo?idArchivo=3185378'
     },
+    'disp-srt-11-2026': {
+      t: 'Disposición SRT 11/2026 (suma fija del Fondo Fiduciario de Enfermedades Profesionales)',
+      r: 'Fija en $2.010 la suma fija del art. 5 del Decreto 590/97 para el período devengado noviembre de 2026 (régimen general), que se paga desde diciembre de 2026. El valor anterior era de $1.970,83 y se actualiza todos los meses por RIPTE (Res. MTESS 649/2022). Publicada en el Boletín Oficial el 25/11/2026.',
+      u: 'https://www.boletinoficial.gob.ar/pdf/aviso/primera/350780/20261125'
+    },
     'ley-25599': {
       t: 'Ley 25.599 de Turismo Estudiantil',
       r: 'Las agencias que venden viajes de estudiantes necesitan un certificado nacional de autorización y deben acreditar garantías suficientes ante posibles incumplimientos. Desde 2024 el reglamento exige un seguro de caución que garantiza la devolución de las cuotas pagadas si la agencia no cumple.',
