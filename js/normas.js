@@ -115,6 +115,21 @@
       r: 'Regula la actividad de las agencias de viajes. Para obtener la licencia exige constituir un fondo de garantía en efectivo, títulos públicos, fianza bancaria o seguro sustitutivo, que protege al turista.',
       u: 'https://www.argentina.gob.ar/normativa/nacional/norma-27128/texto'
     },
+    'lig-85-i': {
+      t: 'Ley de Impuesto a las Ganancias (t.o. 2019), art. 85, inc. i (aportes a seguros de retiro)',
+      r: 'Permite deducir de la ganancia neta los aportes a planes de seguro de retiro privados administrados por entidades controladas por la Superintendencia de Seguros de la Nación, hasta el tope anual que publica ARCA. Para el período fiscal 2026 el tope es de $753.472,14. Los empleados lo informan en el SIRADIG; los autónomos, en la declaración jurada anual.',
+      u: 'https://biblioteca.afip.gob.ar/dcp/LEY_C_020628_2019_12_05'
+    },
+    'lig-91-g': {
+      t: 'Ley de Impuesto a las Ganancias (t.o. 2019), art. 91, inc. g (aportes del empleador)',
+      r: 'Permite a las empresas deducir como gasto los aportes que hacen a planes de seguro de retiro privados de su personal, administrados por entidades controladas por la Superintendencia de Seguros de la Nación, con un tope anual por empleado en relación de dependencia que se actualiza por inflación.',
+      u: 'https://biblioteca.afip.gob.ar/dcp/LEY_C_020628_2019_12_05'
+    },
+    'res-ssn-509-2026': {
+      t: 'Resolución SSN 509/2026 (seguros colectivos de retiro con garantía basada en un índice)',
+      r: 'Aprueba los lineamientos de un seguro colectivo de retiro contratado por el empleador, con un rendimiento mínimo garantizado atado a un índice elaborado y publicado por el Banco Central, más una participación en el rendimiento de las inversiones. Si el asegurado se jubila, fallece o queda inválido, el 100 % pasa a su cuenta sin quitas por rescate. Publicada en el Boletín Oficial el 1/12/2026 y vigente desde ese día.',
+      u: 'https://kronos.ssn.gob.ar/Home/DescargarArchivo?idArchivo=3185378'
+    },
     'ley-25599': {
       t: 'Ley 25.599 de Turismo Estudiantil',
       r: 'Las agencias que venden viajes de estudiantes necesitan un certificado nacional de autorización y deben acreditar garantías suficientes ante posibles incumplimientos. Desde 2024 el reglamento exige un seguro de caución que garantiza la devolución de las cuotas pagadas si la agencia no cumple.',
