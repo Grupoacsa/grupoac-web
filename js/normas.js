@@ -2,6 +2,26 @@
    Uso: <button type="button" class="norma" data-norma="ccyc-2067">art. 2067 del Código Civil y Comercial</button> */
 (function () {
   var N = {
+    'ccyc-1768': {
+      t: 'Código Civil y Comercial de la Nación, art. 1768 (profesionales liberales)',
+      r: 'La actividad del profesional liberal está sujeta a las reglas de las obligaciones de hacer. Su responsabilidad es subjetiva: responde si hubo culpa, salvo que se haya comprometido a un resultado concreto. No se le aplica la responsabilidad por actividades riesgosas.',
+      u: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/texact.htm'
+    },
+    'ccyc-2561': {
+      t: 'Código Civil y Comercial de la Nación, art. 2561 (plazos especiales de prescripción)',
+      r: 'El reclamo de la indemnización de daños derivados de la responsabilidad civil prescribe a los tres años.',
+      u: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/texact.htm'
+    },
+    'ley-17418-109': {
+      t: 'Ley de Seguros 17.418, arts. 109 y 110 (seguro de responsabilidad civil)',
+      r: 'La aseguradora se obliga a mantener indemne al asegurado por lo que deba a un tercero por la responsabilidad prevista en el contrato. La garantía incluye los gastos y costas judiciales y extrajudiciales para resistir el reclamo del tercero.',
+      u: 'https://www.argentina.gob.ar/normativa/nacional/ley-17418-39520/actualizacion'
+    },
+    'ley-17418-115': {
+      t: 'Ley de Seguros 17.418, arts. 115 y 116 (denuncia y reconocimiento de responsabilidad)',
+      r: 'El asegurado debe denunciar el hecho del que nace su eventual responsabilidad dentro de los tres días de conocerlo, o desde el reclamo del tercero. No puede reconocer su responsabilidad ni hacer una transacción sin la conformidad de la aseguradora.',
+      u: 'https://www.argentina.gob.ar/normativa/nacional/ley-17418-39520/actualizacion'
+    },
     'ley-24449-68': {
       t: "Ley de Tránsito 24.449, art. 68 (seguro obligatorio)",
       r: "Todo automotor, acoplado o semiacoplado debe tener un seguro que cubra los daños causados a terceros, transportados o no. Rige también para las motos. El comprobante del seguro vigente debe llevarse al circular.",
