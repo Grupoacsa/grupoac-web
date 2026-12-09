@@ -17,6 +17,14 @@
       if (faltan.length) { faltan[0].focus(); return; }
       var fd = new FormData(f);
       fd.append('pagina', location.href.split('#')[0]);
+      // Seguros colectivos (página de ART): se suman al comentario para que lleguen por mail y por WhatsApp.
+      var col = fd.getAll('colectivos'), quiere = fd.get('quiere_colectivos');
+      if (col.length || quiere) {
+        var extra = (col.length ? 'Seguros colectivos que tiene: ' + col.join(', ') + '.' : '') +
+          (quiere ? (col.length ? '\n' : '') + 'QUIERE COTIZAR SEGUROS COLECTIVOS SIN CARGO (pedirle la nómina).' : '');
+        fd.set('comentario', extra + (fd.get('comentario') ? '\n' + fd.get('comentario') : ''));
+      }
+      var nom = ok && ok.querySelector('.fg-nomina'); if (nom) nom.hidden = !quiere;
       var txt = 'Hola, vengo de la web y quiero cotizar: ' + (fd.get('riesgo') || 'un seguro') +
         '.\nNombre: ' + fd.get('nombre') + '\nTeléfono: ' + fd.get('telefono') +
         (fd.get('mail') ? '\nMail: ' + fd.get('mail') : '') +
