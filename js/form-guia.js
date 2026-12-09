@@ -18,9 +18,9 @@
       var fd = new FormData(f);
       fd.append('pagina', location.href.split('#')[0]);
       // Seguros colectivos (página de ART): se suman al comentario para que lleguen por mail y por WhatsApp.
-      var col = fd.getAll('colectivos'), quiere = fd.get('quiere_colectivos');
-      if (col.length || quiere) {
-        var extra = (col.length ? 'Seguros colectivos que tiene: ' + col.join(', ') + '.' : '') +
+      var col = fd.getAll('colectivos'), quiere = fd.get('quiere_colectivos'), conv = (fd.get('convenio') || '').trim();
+      if (col.length || quiere || conv) {
+        var extra = (conv ? 'Convenio de los empleados: ' + conv + '.\n' : '') + (col.length ? 'Seguros colectivos que tiene: ' + col.join(', ') + '.' : '') +
           (quiere ? (col.length ? '\n' : '') + 'QUIERE COTIZAR SEGUROS COLECTIVOS SIN CARGO (pedirle la nómina).' : '');
         fd.set('comentario', extra + (fd.get('comentario') ? '\n' + fd.get('comentario') : ''));
       }
