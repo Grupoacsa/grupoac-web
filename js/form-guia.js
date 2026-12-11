@@ -34,7 +34,7 @@
         '\n(Desde: ' + (fd.get('origen') || location.pathname) + ')';
       var listo = function () {
         f.hidden = true; if (ok) { ok.hidden = false; ok.focus(); }
-        if (window.gtag) gtag('event', 'generate_lead', { form: 'guia', riesgo: fd.get('riesgo'), origen: location.pathname });
+        if (window.gtag) gtag('event', 'generate_lead', { form: 'guia', riesgo: fd.get('riesgo'), origen: location.pathname }); if (window.fbq) fbq('track', 'Lead');
       };
       var aWhatsApp = function () {
         // Sin envío por mail: último paso por WhatsApp (botón que toca la persona, así no lo bloquea el navegador).
