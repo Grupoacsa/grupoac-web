@@ -98,7 +98,7 @@
     fetch('/api/nomina', { method: 'POST', body: fd })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'error'); }); })
       .then(function () {
-        if (window.gtag) gtag('event', 'generate_lead', { form: 'nomina_vida' });
+        if (window.gtag) gtag('event', 'generate_lead', { form: 'nomina_vida' }); if (window.fbq) fbq('track', 'Lead');
         f.querySelectorAll('fieldset').forEach(function (x) { x.hidden = true; });
         btn.hidden = true;
         mostrar('ok', '<strong>¡Listo! Recibimos la nómina.</strong><br>Te mandamos la cotización dentro de las 24 horas hábiles. Si querés, escribinos por <a href="' + WA + encodeURIComponent('Hola, acabo de cargar la nómina de ' + f.razon_social.value + ' en la web.') + '" target="_blank" rel="noopener">WhatsApp</a>.');

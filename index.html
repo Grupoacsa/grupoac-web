@@ -9,8 +9,25 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-Q8FT83J79P');
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="whatsapp.com"],a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{pagina:location.pathname,boton:(a.textContent||'').trim().slice(0,60)});});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="whatsapp.com"],a[href*="wa.me"]');if(a){gtag('event','whatsapp_click',{pagina:location.pathname,boton:(a.textContent||'').trim().slice(0,60)});if(window.fbq)fbq('track','Contact');}});
 </script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1711620410305541');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1711620410305541&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <script>
 /* Direcciones de la web anterior con "#!/..." (no llegan al servidor): se redirigen acá */
 (function(){var h=location.hash;if(h.indexOf('#!/')!==0)return;
@@ -807,7 +824,7 @@ footer{background:var(--navy);color:#B9BBC8;border-top:1px solid rgba(148,165,21
     var txt='Hola, soy '+fd.get('nombre')+'. Vengo de la web y quiero cotizar: '+fd.get('riesgo')+'.\nCelular: '+fd.get('telefono')+(fd.get('mail')?'\nMail: '+fd.get('mail'):'')+(fd.get('comentario')?'\n'+fd.get('comentario'):'');
     wa.href='https://api.whatsapp.com/send?phone=5491157694024&text='+encodeURIComponent(txt);
     var listo=function(porWa){f.hidden=true;ok.classList.toggle('por-wa',porWa);ok.hidden=false;ok.focus();
-      if(window.gtag)gtag('event','generate_lead',{form:'inicio',riesgo:fd.get('riesgo'),via:porWa?'whatsapp':'mail'})};
+      if(window.gtag)gtag('event','generate_lead',{form:'inicio',riesgo:fd.get('riesgo'),via:porWa?'whatsapp':'mail'});if(window.fbq)fbq('track','Lead')};
     btn.classList.add('enviando');
     fetch('/api/consulta',{method:'POST',body:fd})
       .then(function(r){return r.json().catch(function(){return {}})})

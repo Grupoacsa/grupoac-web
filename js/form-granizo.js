@@ -40,7 +40,7 @@
     var fd = new FormData(f); fd.append('pagina', location.href.split('#')[0]);
     var txt = 'Hola, quiero cotizar el seguro de granizo (solicitud de la web):';
     f.querySelectorAll('[data-et]').forEach(function (i) { if (i.value.trim()) txt += '\n' + i.getAttribute('data-et') + ': ' + i.value.trim(); });
-    var listo = function () { f.hidden = true; ok.hidden = false; ok.focus(); if (window.gtag) gtag('event', 'generate_lead', { form: 'granizo', origen: location.pathname }); };
+    var listo = function () { f.hidden = true; ok.hidden = false; ok.focus(); if (window.gtag) gtag('event', 'generate_lead', { form: 'granizo', origen: location.pathname }); if (window.fbq) fbq('track', 'Lead'); };
     var porWA = function () { var w = ok.querySelector('.fg-wa'); w.href = 'https://api.whatsapp.com/send?phone=' + WA + '&text=' + encodeURIComponent(txt); ok.classList.add('por-wa'); listo(); };
     btn.disabled = true; btn.classList.add('enviando');
     fetch('/api/granizo', { method: 'POST', body: fd })
