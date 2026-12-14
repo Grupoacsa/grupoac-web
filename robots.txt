@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+# Direcciones internas de los formularios: no son páginas, Google no tiene que visitarlas
+Disallow: /api/
 Sitemap: https://grupoac.com.ar/sitemap.xml
