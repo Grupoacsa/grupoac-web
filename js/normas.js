@@ -159,6 +159,21 @@
       t: 'Ley 25.599 de Turismo Estudiantil',
       r: 'Las agencias que venden viajes de estudiantes necesitan un certificado nacional de autorización y deben acreditar garantías suficientes ante posibles incumplimientos. Desde 2024 el reglamento exige un seguro de caución que garantiza la devolución de las cuotas pagadas si la agencia no cumple.',
       u: 'https://www.argentina.gob.ar/normativa/nacional/ley-25599-75087/texto'
+    },
+    'ley-27831': {
+      t: 'Ley 27.831 de Inviolabilidad de la Propiedad Privada',
+      r: 'Sancionada el 19/11/2026, promulgada por el Decreto 1495/2026 y publicada en el Boletín Oficial el 14/12/2026. En alquileres: reescribe el art. 1222 del Código Civil y Comercial (intimación previa de 10 días corridos y devolución de llaves) y cambia el Código Procesal Civil y Comercial de la Nación (desalojo por juicio sumarísimo y entrega anticipada del inmueble). También modifica expropiaciones y registros de la propiedad.',
+      u: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/351719/20261214'
+    },
+    'ccyc-1222': {
+      t: 'Código Civil y Comercial, art. 1222 (texto según Ley 27.831)',
+      r: 'En alquileres de vivienda, antes de demandar el desalojo por falta de pago, el propietario debe intimar al inquilino de forma fehaciente, indicando el monto y el lugar de pago, con un plazo no menor a 10 días corridos desde que la recibe. La intimación vale en el domicilio real o electrónico fijado en el contrato. El propietario no puede negarse a recibir las llaves ni condicionarlo al pago de deudas: si se niega, el inquilino puede consignarlas en el juzgado. Es una norma de fondo: rige en todo el país.',
+      u: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/351719/20261214'
+    },
+    'cpccn-desalojo': {
+      t: 'Código Procesal Civil y Comercial de la Nación: desalojo (texto según Ley 27.831)',
+      r: 'El desalojo tramita por juicio sumarísimo. Trabada la litis, el juez puede ordenar la entrega inmediata del inmueble si el derecho es verosímil y el propietario presta caución juratoria (art. 680 bis). En falta de pago o vencimiento del contrato, la prueba se limita a documentos y peritajes. Quien recupere el inmueble ocultando pagos o documentos puede ser multado con hasta 10 veces el último alquiler. Rige en la Justicia nacional y en la Ciudad de Buenos Aires; cada provincia tiene su propio código procesal.',
+      u: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/351719/20261214'
     }
   };
 
