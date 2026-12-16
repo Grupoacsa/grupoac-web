@@ -99,3 +99,16 @@
 @media (max-width:520px){.n-tabla th,.n-tabla td{padding:12px 10px;font-size:14px}.n-tabla tbody td.nuevo{font-size:16px}}
 
 .n-card .foto{width:100%;height:auto;border-radius:12px;display:block}
+.n-dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.n-dos .lado{border-radius:20px;padding:24px 24px 10px;background:#fff;border:1px solid var(--linea);position:relative;overflow:hidden}
+.n-dos .lado::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--azul)}
+.n-dos .prop::before{background:linear-gradient(90deg,var(--navy),#3A5BC0)}
+.n-dos .quien{display:inline-block;margin:0 0 12px;font-family:var(--f-titulo);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--hueso);background:var(--azul);border-radius:999px;padding:6px 14px}
+.n-dos .prop .quien{background:var(--navy)}
+.n-dos ul{margin:0;padding:0;list-style:none}
+.n-dos li{position:relative;padding:0 0 14px 28px;font-size:15.5px;line-height:1.6}
+.n-dos li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:4px;background:var(--celeste);transform:rotate(45deg)}
+.n-dos li strong{display:block;color:var(--navy)}
+@media (max-width:720px){.n-dos{grid-template-columns:1fr}}
+.n-tabla-txt tbody th{width:58%;font-weight:600;color:var(--navy)}
+.n-tabla-txt tbody td.r{width:auto;text-decoration:none;color:var(--azul);font-family:var(--f-titulo);font-weight:700;font-size:15px;line-height:1.5}
