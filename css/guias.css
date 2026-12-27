@@ -419,4 +419,4 @@ details.mas>summary:hover h2{color:var(--azul)}
 .so-monto{display:block;font-family:var(--f-titulo);font-size:28px;line-height:1.2;color:var(--azul)}
 .so-res small{display:block;font-size:13px;color:var(--texto-suave)}
 .so .so-otro{margin-top:14px;font-size:14px;color:var(--texto-suave)}
-@media (max-width:560px){.so{padding:22px 18px}.so-campos{grid-template-columns:1fr}.so-res .btn{width:100%;justify-content:center}}
+@media (max-width:560px){.so{padding:22px 18px}.so-campos{grid-template-columns:1fr}.so-res .btn{width:100%;justify-content:center;padding-inline:14px}}
