@@ -18,20 +18,15 @@
   var monto = caja.querySelector('.so-monto'), wa = caja.querySelector('.so-wa');
   if (!demolicion || !obras.length) return;
   obras.forEach(function (f, i) { sup.add(new Option(f.sup, i)); });
-  var ahorro = caja.querySelector('.so-ahorro');
-  function pesos(f) { return +f.suma.replace(/\D/g, ''); }
   function calcular() {
-    var esDemo = tipo.value === 'Demolición', ambas = tipo.value === 'Demolición y construcción';
-    ahorro.hidden = !ambas;
+    var esDemo = tipo.value === 'Demolición';
     campoSup.hidden = esDemo;
     var f = esDemo ? demolicion : (sup.value === '' ? null : obras[+sup.value]);
     res.hidden = !(tipo.value && f);
     if (res.hidden) return;
-    // Demolición y construcción juntas: vale el mínimo más alto de las dos etapas.
-    var suma = ambas && pesos(demolicion) > pesos(f) ? demolicion.suma : f.suma;
-    monto.textContent = suma;
+    monto.textContent = f.suma;
     var txt = 'Hola, necesito cotizar la RC de una obra en CABA (vengo de la web).\nTrabajo: ' + tipo.value +
-      (esDemo ? '' : '\nSuperficie: ' + f.sup) + '\nSuma mínima: ' + suma + '\nDirección y plazo de la obra: \nMi nombre es: ';
+      (esDemo ? '' : '\nSuperficie: ' + f.sup) + '\nSuma mínima: ' + f.suma + '\nDirección y plazo de la obra: \nMi nombre es: ';
     wa.href = 'https://api.whatsapp.com/send?phone=5491157694024&text=' + encodeURIComponent(txt);
   }
   tipo.addEventListener('change', calcular);
