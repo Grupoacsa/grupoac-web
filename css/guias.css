@@ -407,3 +407,16 @@ details.mas>summary:hover h2{color:var(--azul)}
 .online-ico svg{width:30px;height:30px;color:#C9D3F0}
 .fg-firma img[src*="isotipo"]{object-fit:contain;border:0;border-radius:0}
 .fg-form[hidden],.fg-ok[hidden]{display:none!important}
+
+/* Calculador de suma mínima (RC de obras en CABA) */
+.so{margin:0;padding:26px 28px;background:#fff;border:1px solid var(--linea);border-top:5px solid var(--azul);border-radius:16px;box-shadow:0 24px 60px -30px rgba(13,14,30,.45)}
+.so[hidden],.so [hidden]{display:none}
+.so h2{margin:0;font-size:clamp(23px,4vw,30px)}
+.so p{margin:6px 0 0}
+.so-campos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.so-res{margin-top:18px;padding:18px;border-radius:12px;background:#E7ECF8;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.so-res p{margin:0}
+.so-monto{display:block;font-family:var(--f-titulo);font-size:28px;line-height:1.2;color:var(--azul)}
+.so-res small{display:block;font-size:13px;color:var(--texto-suave)}
+.so .so-otro{margin-top:14px;font-size:14px;color:var(--texto-suave)}
+@media (max-width:560px){.so{padding:22px 18px}.so-campos{grid-template-columns:1fr}.so-res .btn{width:100%;justify-content:center;padding-inline:14px}}
