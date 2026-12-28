@@ -5,7 +5,7 @@
   var previa = '';
   document.querySelectorAll('[data-opcion]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var linea = 'Quiero la ' + b.dataset.opcion + '.';
+      var linea = 'Quiero: ' + b.dataset.opcion + '.';
       // Si cambia de opción, se reemplaza la línea anterior y se conserva lo que la persona haya escrito.
       com.value = previa && com.value.indexOf(previa) > -1 ? com.value.replace(previa, linea) : linea + (com.value ? '\n' + com.value : '');
       previa = linea;
