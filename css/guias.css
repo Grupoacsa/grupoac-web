@@ -460,6 +460,3 @@ details.mas>summary:hover h2{color:var(--azul)}
 .guia .ops-todas li{margin:0;padding:4px 0 4px 16px;border-left:4px solid var(--azul);font-size:16px;line-height:1.5}
 .ops-todas b{display:block;margin-bottom:4px;font-size:17px;color:var(--azul)}
 @media (max-width:760px){.guia .ops-todas,.cz-campos,.cz-datos,.cz-res>div{grid-template-columns:1fr}}
-/* Dos fotos chicas, una al lado de la otra */
-.dupla{margin:32px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dupla img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
