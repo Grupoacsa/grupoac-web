@@ -421,3 +421,27 @@ details.mas>summary:hover h2{color:var(--azul)}
 .so .so-ahorro{margin-top:14px;padding:10px 14px;border-radius:10px;background:#E3F8EA;font-size:15px}
 .so .so-otro{margin-top:14px;font-size:14px;color:var(--texto-suave)}
 @media (max-width:560px){.so{padding:22px 18px}.so-campos{grid-template-columns:1fr}.so-res .btn{width:100%;justify-content:center;padding-inline:14px}}
+
+/* Tabla de opciones con precio (acompañantes terapéuticos) */
+.ops{margin:40px 0}
+.guia .ops h2{margin-top:0}
+.ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.op{background:#fff;border:1px solid var(--linea);border-top:5px solid var(--celeste);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.op-top{border-color:var(--azul);box-shadow:0 24px 60px -30px rgba(13,14,30,.45)}
+.op h3{font-size:21px;font-weight:800}
+.guia .op p{margin:0}
+.guia .op .op-n{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:var(--azul);margin-bottom:8px;min-height:28px}
+.op-n span{background:var(--azul);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px}
+.guia .op .op-b{font-size:15px;line-height:1.45;color:var(--texto-suave);margin-top:6px}
+.guia .op .op-precio{font-family:var(--f-titulo);font-weight:800;font-size:28px;line-height:1.2;color:var(--azul);margin:16px 0}
+.guia .op ul{list-style:none;padding:16px 0 0;margin:0 0 20px;border-top:1px solid var(--linea);gap:10px;font-size:15px;line-height:1.4}
+.op li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.op-m{color:#18803F;font-weight:800}
+.op li.no,.op li.no .op-m{color:#6B6E80}
+.op li small{display:block;font-size:14px;color:var(--texto-suave)}
+.op .btn{margin-top:auto;justify-content:center}
+.op-falta{white-space:nowrap;background:#FFE08A;color:#3A2A00;border-radius:4px;padding:0 6px}
+.op-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.guia .ops-pie{margin:16px 0 0;font-size:15px}
+.ops-pie a{color:var(--azul);font-weight:600}
+@media (max-width:640px){.ops-grid{grid-template-columns:1fr}.op{padding:20px 18px}}
