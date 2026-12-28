@@ -3,7 +3,8 @@
 // Con dos premios de Federación Patronal (por ejemplo, 12 y 20 millones):
 //   porMillon = (premio20 − premio12) / 8      fijo = premio12 − 12 × porMillon
 // Base: consumidor final, Santa Fe, 12 cuotas con tarjeta, diciembre de 2026.
-// La recta está comprobada con FP: accidentes en 12, 18, 20 y 90 millones; RC en 12, 18, 20 y 30 (falta 90).
+// La recta está comprobada con FP: accidentes en 12, 18, 20 y 90 millones; RC en 12, 18, 20 y 30.
+// RC en 90: FP dio ~226.714 (con un módulo) contra 232.627 de la cuenta. Ale decidió mostrar el de la cuenta (28/12/2026).
 // Al cambiarlos, actualizar también el mes en .cz-pie y los importes iniciales del HTML.
 (function () {
   var TARIFA = {
