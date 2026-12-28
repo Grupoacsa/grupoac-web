@@ -16,15 +16,15 @@ export async function onRequestPost({ request, env }) {
   const g = (k, n = 200) => String(fd.get(k) || '').trim().slice(0, n);
   const d = {
     nombre: g('nombre'), tel: g('telefono'), mail: g('mail'), loc: g('localidad'), prov: g('provincia'), origen: g('origen', 300),
-    riesgo: g('riesgo'), contacto: g('contacto'), com: g('comentario', 2000), pagina: g('pagina', 300),
+    riesgo: g('riesgo'), contacto: g('contacto'), iva: g('iva', 60), doc: g('cuit', 20), com: g('comentario', 2000), pagina: g('pagina', 300),
   };
-  if (!d.nombre || !d.tel) return json({ ok: false, error: 'faltan_datos' }, 400);
+  if (!d.nombre || !d.tel || !d.iva || !d.doc) return json({ ok: false, error: 'faltan_datos' }, 400);
 
   const fila = (k, v) => (v ? `<tr><td><b>${k}</b></td><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>` : '');
   const html = `<div style="font-family:Arial,sans-serif;color:#14162b">
   <h2 style="margin:0 0 8px">Nueva consulta desde la web: ${esc(d.riesgo || 'seguro')}</h2>
   <table cellpadding="5" style="font-size:14px">
-   ${fila('Nombre', d.nombre)}${fila('Teléfono / WhatsApp', d.tel)}${fila('Mail', d.mail)}${fila('Provincia', d.prov)}${fila('Localidad', d.loc)}
+   ${fila('Nombre', d.nombre)}${fila('Teléfono / WhatsApp', d.tel)}${fila('Condición IVA', d.iva)}${fila(g('doc_tipo') === 'DNI' ? 'DNI' : 'CUIT', d.doc)}${fila('Mail', d.mail)}${fila('Provincia', d.prov)}${fila('Localidad', d.loc)}
    ${fila('Quiere asegurar', d.riesgo)}${fila('Prefiere que lo contacten por', d.contacto)}${fila('Comentario', d.com)}${fila('Página de origen', d.origen)}
   </table>
   <p style="color:#6b6e80;font-size:12px">Enviado desde ${esc(d.pagina || 'grupoac.com.ar')}</p></div>`;

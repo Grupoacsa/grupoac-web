@@ -23,10 +23,10 @@ export async function onRequestPost({ request, env }) {
   try { fd = await request.formData(); } catch { return json({ ok: false, error: 'formato' }, 400); }
   if (fd.get('web')) return json({ ok: true }); // honeypot
   const g = (k, n = 300) => String(fd.get(k) || '').trim().slice(0, n);
-  if (!g('nombre') || !g('telefono') || !g('cuit')) return json({ ok: false, error: 'faltan_datos' }, 400);
+  if (!g('nombre') || !g('telefono') || !g('cuit') || !g('iva')) return json({ ok: false, error: 'faltan_datos' }, 400);
 
   const filas = SECCIONES.map(([tit, campos]) => {
-    const f = campos.map(([k, l]) => (g(k, 2000) ? `<tr><td style="color:#4d5577;width:220px">${l}</td><td><b>${esc(g(k, 2000)).replace(/\n/g, '<br>')}</b></td></tr>` : '')).join('');
+    const f = campos.map(([k, l]) => (k === 'cuit' && g('doc_tipo') === 'DNI' ? [k, 'DNI'] : [k, l])).map(([k, l]) => (g(k, 2000) ? `<tr><td style="color:#4d5577;width:220px">${l}</td><td><b>${esc(g(k, 2000)).replace(/\n/g, '<br>')}</b></td></tr>` : '')).join('');
     return f ? `<tr><td colspan="2" style="background:#2B4798;color:#fff;font-weight:bold;padding:6px 8px">${tit}</td></tr>${f}` : '';
   }).join('');
   const html = `<div style="font-family:Arial,sans-serif;color:#0D0E1E">
