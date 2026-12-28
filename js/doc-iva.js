@@ -17,14 +17,27 @@
   };
   document.querySelectorAll('input[data-doc]').forEach(function (i) {
     var f = i.form, c = i.parentNode, lbl = c.querySelector('.doc-tipo'), msg = c.querySelector('.msg');
+    // La persona escribe solo números: el CUIT queda sin guiones y al DNI le ponemos los puntos nosotros.
+    function formato() {
+      var antes = solo(i.value.slice(0, i.selectionStart)).length, n = solo(i.value).slice(0, esDni(f) ? 8 : 11);
+      var v = esDni(f) ? n.replace(/\B(?=(\d{3})+$)/g, '.') : n;
+      if (v === i.value) return;
+      i.value = v;
+      var pos = 0;
+      while (antes > 0 && pos < v.length) if (v[pos++] !== '.') antes--;
+      if (document.activeElement === i) i.setSelectionRange(pos, pos);
+    }
     function pinta() {
       var dni = esDni(f);
       lbl.textContent = dni ? 'DNI' : 'CUIT';
       if (i.hasAttribute('data-et')) i.setAttribute('data-et', lbl.textContent);
-      i.placeholder = dni ? '12345678' : '20-12345678-6';
-      msg.textContent = dni ? 'Revisá el DNI (7 u 8 números)' : 'Revisá el CUIT (11 números)';
+      i.placeholder = dni ? '12.345.678' : '20123456786';
+      msg.textContent = dni ? 'Revisá el DNI: son 7 u 8 números' : 'Ese CUIT no es válido: revisá los 11 números';
       c.classList.remove('error');
+      formato();
     }
+    i.addEventListener('input', function () { formato(); c.classList.remove('error'); });
+    i.addEventListener('change', function () { c.classList.toggle('error', !!i.value && !docIva.ok(f)); });
     f.elements.iva.addEventListener('change', pinta);
     pinta();
   });
