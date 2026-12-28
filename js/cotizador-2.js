@@ -112,11 +112,11 @@
     return SEGUROS[r.clave].texto + ', suma de $ ' + r.millones + ' millones (costo orientativo: ' + pesos(r.mes).replace('\u00a0', ' ') + ' por mes)';
   }
 
-  function enviar(estado) {
+  function enviar(comentario) {
     var fd = new FormData(cz);
     fd.append('nombre', cz.elements['cz-nombre'].value.trim() + ' ' + cz.elements['cz-apellido'].value.trim());
     fd.append('doc_tipo', docIva.tipo(cz));
-    fd.append('comentario', estado + ': ' + eleccion() + '.');
+    fd.append('comentario', comentario);
     fd.append('pagina', location.href.split('#')[0]);
     // Si el mail no sale, la persona igual ve el precio y puede seguir por WhatsApp con todos sus datos.
     fetch('/api/consulta', { method: 'POST', body: fd, keepalive: true }).catch(function () {});
@@ -148,7 +148,7 @@
     verPaso(2);
     if (avisado) return;
     avisado = true;
-    enviar('VIO EL PRECIO EN LA WEB, empezando por');
+    enviar('COMPLETÓ SUS DATOS en el cotizador y pasó a ver los precios. Si elige un seguro, llega otro mail que dice QUIERE CONTRATAR.');
     if (window.gtag) gtag('event', 'generate_lead', { form: 'cotizador', origen: location.pathname });
     if (window.fbq) fbq('track', 'Lead');
   });
@@ -168,7 +168,7 @@
       '\nNombre: ' + d['cz-nombre'].value.trim() + ' ' + d['cz-apellido'].value.trim() +
       '\n' + docIva.tipo(cz) + ': ' + d.cuit.value.trim() + '\nCondición frente al IVA: ' + d.iva.value +
       '\nLocalidad: ' + loc.value + ', ' + prov.value + '\nMail: ' + d.mail.value.trim());
-    enviar('QUIERE CONTRATAR');
+    enviar('QUIERE CONTRATAR: ' + eleccion() + '.');
     if (window.gtag) gtag('event', 'elegir_opcion', { opcion: eleccion(), pagina: location.pathname });
   });
 
