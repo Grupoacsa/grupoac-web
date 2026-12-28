@@ -745,7 +745,7 @@ footer{background:var(--navy);color:#B9BBC8;border-top:1px solid rgba(148,165,21
       <div class="campo full"><label for="mail">Mail (opcional)</label><input id="mail" name="mail" type="email" autocomplete="email"></div>
       <div class="hp" aria-hidden="true"><label for="web">No completar</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
 <div class="campo"><label for="c-iva">Condición frente al IVA</label><select id="c-iva" name="iva" required><option value="">Elegí</option><option>Consumidor final</option><option>Monotributo</option><option>Responsable inscripto</option><option>Exento</option></select><span class="msg">Elegí una opción</span></div>
-      <div class="campo"><label for="c-cuit" class="doc-tipo">CUIT</label><input id="c-cuit" name="cuit" data-doc required inputmode="numeric" maxlength="14" autocomplete="off"><span class="msg">Revisá el CUIT (11 números)</span></div>
+      <div class="campo"><label for="c-cuit" class="doc-tipo">CUIT</label><input id="c-cuit" name="cuit" data-doc required inputmode="numeric" maxlength="14" autocomplete="off"><span class="msg">Ese CUIT no es válido: revisá los 11 números</span></div>
       <div class="campo full"><label for="tipo">¿Qué querés asegurar?</label>
         <select id="tipo" name="riesgo"><optgroup label="Personas"><option>Auto</option><option>Moto</option><option>Monopatín o bici eléctrica</option><option>Hogar</option><option>Vida</option><option>Accidentes personales</option></optgroup><optgroup label="Pymes"><option>ART</option><option>Integral de comercio</option><option>Flotas</option><option>Responsabilidad civil</option><option>Cauciones</option><option>Seguro técnico</option></optgroup><option>Otro</option></select></div>
       <div class="campo full"><label for="msg">Contanos un poco más (opcional)</label><textarea id="msg" name="comentario" placeholder="Ej.: Toyota Etios 2019, uso particular, Córdoba"></textarea></div>
@@ -849,7 +849,7 @@ document.querySelectorAll('.tabs button').forEach(function(b){
 });
 </script>
 
-<script src="/js/doc-iva.js?v=20261228" defer></script>
+<script src="/js/doc-iva.js?v=20261228b" defer></script>
 <script src="/js/menu.js?v=20261228" defer></script>
 <script>
 /* Direcciones de la web vieja con #!/ (el servidor no las ve): llevan a la página nueva equivalente */
