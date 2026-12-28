@@ -425,9 +425,10 @@ details.mas>summary:hover h2{color:var(--azul)}
 /* Cotizador con precio (acompañantes terapéuticos) */
 .ops{margin:40px 0}
 .guia .ops h2{margin-top:0}
-.cz{display:grid;grid-template-columns:1.5fr 1fr;margin:20px 0;background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden}
-.cz-campos{padding:24px;display:grid;gap:24px}
-.cz fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:10px}
+.cz{margin:20px 0;background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+.cz-campos{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+.cz-campos fieldset:last-child{grid-column:1/-1}
+.cz fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;align-content:start;gap:10px}
 .cz legend{padding:0;margin-bottom:10px;font-weight:700;font-size:18px}
 .cz small{display:block;font-size:14px;line-height:1.4;color:var(--texto-suave)}
 .cz small a{color:var(--azul);font-weight:600}
@@ -444,15 +445,18 @@ details.mas>summary:hover h2{color:var(--azul)}
 .cz-rapidas{display:flex;flex-wrap:wrap;gap:8px}
 .cz-rapidas button{flex:1 1 auto;min-height:44px;padding:8px 10px;border:1px solid var(--azul);border-radius:999px;background:#fff;color:var(--azul);font:600 15px var(--f-cuerpo);cursor:pointer}
 .cz-rapidas button[aria-pressed=true]{background:var(--azul);color:#fff}
-.cz-res{background:var(--azul);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.cz-res{background:var(--azul);color:#fff;padding:24px}
 .guia .cz-res p{margin:0 0 6px;color:#fff;font-size:16px;line-height:1.4}
 .cz-mes{display:block;font-family:var(--f-titulo);font-weight:800;font-size:44px;line-height:1.15;white-space:nowrap}
 .guia .cz-res .cz-detalle{font-size:14px}
+.cz-datos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cz-res>div{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:16px 28px;outline:0}
+.cz-despues small{grid-column:1/-1}
+.cz-res>[hidden]{display:none}
+.guia .cz-res .cz-tit{font-family:var(--f-titulo);font-weight:800;font-size:25px;line-height:1.2}
 .cz-res .cz-ir{justify-content:center;text-align:center;background:#FFFDF1;color:var(--azul)}
 .cz-res small{color:#fff}
 .guia .ops-todas{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .guia .ops-todas li{margin:0;padding:4px 0 4px 16px;border-left:4px solid var(--azul);font-size:16px;line-height:1.5}
 .ops-todas b{display:block;margin-bottom:4px;font-size:17px;color:var(--azul)}
-.guia .ops-pie{margin:16px 0 0;font-size:15px}
-.ops-pie a{color:var(--azul);font-weight:600}
-@media (max-width:760px){.cz,.guia .ops-todas{grid-template-columns:1fr}}
+@media (max-width:760px){.guia .ops-todas,.cz-campos,.cz-datos,.cz-res>div{grid-template-columns:1fr}}

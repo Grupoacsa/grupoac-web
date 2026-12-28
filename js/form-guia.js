@@ -10,13 +10,14 @@
       var faltan = [];
       f.querySelectorAll('[required]').forEach(function (i) {
         var v = i.value.trim();
-        var mal = !v || (i.name === 'telefono' && v.replace(/\D/g, '').length < 8);
+        var mal = !v || (i.name === 'telefono' && v.replace(/\D/g, '').length < 8) || (i.name === 'cuit' && !docIva.ok(f));
         i.closest('.fg-campo').classList.toggle('error', mal);
         if (mal) faltan.push(i);
       });
       if (faltan.length) { faltan[0].focus(); return; }
       var fd = new FormData(f);
       fd.append('pagina', location.href.split('#')[0]);
+      fd.append('doc_tipo', docIva.tipo(f));
       // Seguros colectivos (página de ART): se suman al comentario para que lleguen por mail y por WhatsApp.
       var col = fd.getAll('colectivos'), quiere = fd.get('quiere_colectivos'), conv = (fd.get('convenio') || '').trim();
       if (col.length || quiere || conv) {
@@ -27,6 +28,7 @@
       var nom = ok && ok.querySelector('.fg-nomina'); if (nom) nom.hidden = !quiere;
       var txt = 'Hola, vengo de la web y quiero cotizar: ' + (fd.get('riesgo') || 'un seguro') +
         '.\nNombre: ' + fd.get('nombre') + '\nTeléfono: ' + fd.get('telefono') +
+        '\nCondición frente al IVA: ' + fd.get('iva') + '\n' + docIva.tipo(f) + ': ' + fd.get('cuit') +
         (fd.get('mail') ? '\nMail: ' + fd.get('mail') : '') +
         (fd.get('provincia') ? '\nProvincia: ' + fd.get('provincia') : '') +
         (fd.get('contacto') ? '\nPrefiero que me contacten por: ' + fd.get('contacto') : '') +

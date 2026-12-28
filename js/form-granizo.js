@@ -33,11 +33,11 @@
     e.preventDefault();
     var faltan = [];
     f.querySelectorAll('[required]').forEach(function (i) {
-      var v = i.value.trim(), mal = !v || (i.name === 'telefono' && v.replace(/\D/g, '').length < 8) || (i.name === 'cuit' && v.replace(/\D/g, '').length !== 11);
+      var v = i.value.trim(), mal = !v || (i.name === 'telefono' && v.replace(/\D/g, '').length < 8) || (i.name === 'cuit' && !docIva.ok(f));
       i.closest('.fg-campo').classList.toggle('error', mal); if (mal) faltan.push(i);
     });
     if (faltan.length) { faltan[0].focus(); return; }
-    var fd = new FormData(f); fd.append('pagina', location.href.split('#')[0]);
+    var fd = new FormData(f); fd.append('pagina', location.href.split('#')[0]); fd.append('doc_tipo', docIva.tipo(f));
     var txt = 'Hola, quiero cotizar el seguro de granizo (solicitud de la web):';
     f.querySelectorAll('[data-et]').forEach(function (i) { if (i.value.trim()) txt += '\n' + i.getAttribute('data-et') + ': ' + i.value.trim(); });
     var listo = function () { f.hidden = true; ok.hidden = false; ok.focus(); if (window.gtag) gtag('event', 'generate_lead', { form: 'granizo', origen: location.pathname }); if (window.fbq) fbq('track', 'Lead'); };
